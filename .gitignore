@@ -1,0 +1,10 @@
+pneumonia_classifier_cnn.h5
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+node_modules/
+frontend/dist/
+.DS_Store
+test_image.png

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Detection with Explainable AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <div class="header">
+                <h1><i class="fas fa-lungs"></i> Pneumonia Detection System</h1>
+                <p>Advanced AI-powered chest X-ray analysis with explainable heatmap visualization</p>
+            </div>
+            
+            <div class="info-section">
+                <h5><i class="fas fa-info-circle"></i> How it works</h5>
+                <ul>
+                    <li>Upload a chest X-ray image (JPG, PNG, or DICOM format)</li>
+                    <li>Our CNN model analyzes the image for pneumonia indicators</li>
+                    <li>Get instant results with confidence scores</li>
+                    <li>View explainable AI heatmaps showing which areas influenced the decision</li>
+                </ul>
+            </div>
+            
+             <div class="upload-area" id="uploadArea">
+                 <div class="upload-icon">
+                     <i class="fas fa-cloud-upload-alt"></i>
+                 </div>
+                 <h4>Upload Chest X-ray Image</h4>
+                 <p>Drag and drop your image here or click to browse</p>
+                 <input type="file" id="fileInput" class="file-input" accept="image/*">
+                 <button class="btn btn-upload" id="uploadBtn">
+                     <i class="fas fa-folder-open"></i> Choose File
+                 </button>
+             </div>
+             
+             <div class="image-preview" id="imagePreview" style="display: none;">
+                 <div class="preview-header">
+                     <h5><i class="fas fa-image"></i> Selected Image</h5>
+                     <button class="btn btn-remove" id="removeBtn" title="Remove image">
+                         <i class="fas fa-times"></i>
+                     </button>
+                 </div>
+                 <div class="row">
+                     <div class="col-md-6">
+                         <div class="preview-container">
+                             <img id="previewImg" class="preview-image">
+                         </div>
+                         <div class="preview-actions">
+                             <button class="btn btn-change" id="changeBtn">
+                                 <i class="fas fa-edit"></i> Change Image
+                             </button>
+                         </div>
+                     </div>
+                     <div class="col-md-6">
+                         <div class="preview-info">
+                             <h6><i class="fas fa-info-circle"></i> Image Information</h6>
+                             <div class="info-item">
+                                 <span class="info-label">File Name:</span>
+                                 <span class="info-value" id="fileName">-</span>
+                             </div>
+                             <div class="info-item">
+                                 <span class="info-label">File Size:</span>
+                                 <span class="info-value" id="fileSize">-</span>
+                             </div>
+                             <div class="info-item">
+                                 <span class="info-label">Image Type:</span>
+                                 <span class="info-value" id="imageType">-</span>
+                             </div>
+                             <div class="info-item">
+                                 <span class="info-label">Dimensions:</span>
+                                 <span class="info-value" id="imageDimensions">-</span>
+                             </div>
+                             <div class="preview-tips">
+                                 <h6><i class="fas fa-lightbulb"></i> Analysis Tips</h6>
+                                 <ul>
+                                     <li>Ensure the chest X-ray is clear and well-lit</li>
+                                     <li>Make sure the entire chest area is visible</li>
+                                     <li>Good quality images provide better results</li>
+                                     <li>The AI will analyze lung patterns for pneumonia</li>
+                                 </ul>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+            
+            <button class="btn btn-predict" id="predictBtn" disabled>
+                <i class="fas fa-brain"></i> Analyze Image
+            </button>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing image... Please wait</p>
+            </div>
+            
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            
+            <div class="result-container" id="resultContainer">
+                <div class="result-header">
+                    <div class="result-badge" id="resultBadge"></div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <p id="confidenceText"></p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="heatmap-container">
+                            <div class="heatmap-title">Original Image</div>
+                            <div class="image-container">
+                                <img id="originalImage" style="max-width: 100%; height: 200px; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="heatmap-container">
+                            <div class="heatmap-title">AI Heatmap</div>
+                            <div class="image-container">
+                                <img id="heatmapImage" style="max-width: 100%; height: 200px; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="heatmap-container">
+                            <div class="heatmap-title">Overlay Visualization</div>
+                            <div class="image-container">
+                                <img id="overlayImage" style="max-width: 100%; height: 200px; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
